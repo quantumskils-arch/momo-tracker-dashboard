@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html, body {
+  background-color: #211D18;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Torn-edge motif used on the summary card — a jagged top edge,
+   like tearing a strip off a thermal till receipt. */
+.torn-edge {
+  -webkit-mask-image: linear-gradient(black, black),
+    repeating-linear-gradient(
+      115deg,
+      transparent 0,
+      transparent 6px,
+      black 6px,
+      black 12px
+    );
+  -webkit-mask-size: 100% calc(100% - 10px), 100% 10px;
+  -webkit-mask-position: 0 10px, 0 0;
+  -webkit-mask-repeat: no-repeat, repeat-x;
+  mask-image: linear-gradient(black, black),
+    repeating-linear-gradient(
+      115deg,
+      transparent 0,
+      transparent 6px,
+      black 6px,
+      black 12px
+    );
+  mask-size: 100% calc(100% - 10px), 100% 10px;
+  mask-position: 0 10px, 0 0;
+  mask-repeat: no-repeat, repeat-x;
+  padding-top: 10px;
+}
+
+/* Faint paper grain so the receipt cards don't read as flat UI panels */
+.paper-grain {
+  background-image: radial-gradient(circle at 1px 1px, rgba(42, 36, 32, 0.06) 1px, transparent 0);
+  background-size: 14px 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
